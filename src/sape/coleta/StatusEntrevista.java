@@ -6,3 +6,4 @@ public enum StatusEntrevista {
     CONCLUIDA,
     CANCELADA
 }
+

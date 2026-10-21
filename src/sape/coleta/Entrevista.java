@@ -13,6 +13,54 @@ public class Entrevista {
     private Entrevistador entrevistador;
     private List<Resposta> respostas;
 
+    public Entrevistador getEntrevistador() {
+        return entrevistador;
+    }
+
+    public void setEntrevistador(Entrevistador entrevistador) {
+        this.entrevistador = entrevistador;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getDataHora() {
+        return dataHora;
+    }
+
+    public void setDataHora(LocalDateTime dataHora) {
+        this.dataHora = dataHora;
+    }
+
+    public StatusEntrevista getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusEntrevista status) {
+        this.status = status;
+    }
+
+    public Participante getParticipante() {
+        return participante;
+    }
+
+    public void setParticipante(Participante participante) {
+        this.participante = participante;
+    }
+
+    public List<Resposta> getRespostas() {
+        return respostas;
+    }
+
+    public void setRespostas(List<Resposta> respostas) {
+        this.respostas = respostas;
+    }
+
     public Entrevista(String id, Pesquisa pesquisa, Participante participante, Entrevistador entrevistador) {
         this.id = id;
         this.pesquisa = pesquisa;
