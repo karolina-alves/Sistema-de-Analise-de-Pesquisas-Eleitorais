@@ -6,14 +6,9 @@ public class Relatorio {
     private DadoEnum tipoDado;
     private DadoEnum tipoDadoSecundario;
 
-    public double CalcularPercentual(int dado, int total){
-        return dado/total;
-    }
-
     public DadoEnum getTipoDado() {
         return tipoDado;
     }
-
     public void setTipoDado(DadoEnum tipoDado) {
         this.tipoDado = tipoDado;
     }
@@ -21,7 +16,6 @@ public class Relatorio {
     public DadoEnum getTipoDadoSecundario() {
         return tipoDadoSecundario;
     }
-
     public void setTipoDadoSecundario(DadoEnum tipoDadoSecundario) {
         this.tipoDadoSecundario = tipoDadoSecundario;
     }
@@ -29,7 +23,6 @@ public class Relatorio {
     public GraficoEnum getTipoGrafico() {
         return tipoGrafico;
     }
-
     public void setTipoGrafico(GraficoEnum tipoGrafico) {
         this.tipoGrafico = tipoGrafico;
     }
@@ -37,8 +30,13 @@ public class Relatorio {
     public VisualizacaoEnum getTipoVisualizacao() {
         return tipoVisualizacao;
     }
-
     public void setTipoVisualizacao(VisualizacaoEnum tipoVisualizacao) {
         this.tipoVisualizacao = tipoVisualizacao;
     }
+
+    public double CalcularPercentual(int dado, int total){
+        return dado/total;
+    }
+
+
 }
