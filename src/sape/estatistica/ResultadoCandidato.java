@@ -1,10 +1,11 @@
 package sape.estatistica;
 
 public class ResultadoCandidato {
-    private int votosRegiao;
-    private int votosGenero;
-    private int votosFaixaEtaria;
-    private int votosEscolaridade;
-    private int votosFaixaRenda;
+    private Candidato candidato;
+    private VotosRegiao votosRegiao;
+    private VotosGenero votosGenero;
+    private VotosFaixaEtaria votosFaixaEtaria;
+    private VotosEscolaridade votosEscolaridade;
+    private VotosFaixaRenda votosFaixaRenda;
     private int votosTotal;
 }
