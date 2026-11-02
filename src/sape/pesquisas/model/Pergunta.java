@@ -1,5 +1,4 @@
 package sape.pesquisas.model;
-import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Pergunta {
@@ -7,8 +6,6 @@ public abstract class Pergunta {
     private String enunciado;
     private int ordem;
     protected List<OpcaoResposta> opcoes;
-
-
 
     public String getId() {
         return id;
