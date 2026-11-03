@@ -1,5 +1,7 @@
 package sape.coleta;
 
+import sape.pesquisas.model.Pergunta;
+
 public class Resposta {
     private String id;
     private Pergunta pergunta;
