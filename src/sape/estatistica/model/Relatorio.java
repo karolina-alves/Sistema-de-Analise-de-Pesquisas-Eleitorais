@@ -1,4 +1,4 @@
-package sape.estatistica;
+package sape.estatistica.model;
 
 public class Relatorio {
     private GraficoEnum tipoGrafico;
