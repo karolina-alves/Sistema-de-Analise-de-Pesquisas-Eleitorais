@@ -1,4 +1,5 @@
 package sape.coleta;
+import sape.pesquisas.model.Pesquisa;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
