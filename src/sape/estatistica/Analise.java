@@ -1,5 +1,7 @@
 package sape.estatistica;
 
+import sape.coleta.Entrevista;
+
 import java.util.List;
 
 public class Analise {

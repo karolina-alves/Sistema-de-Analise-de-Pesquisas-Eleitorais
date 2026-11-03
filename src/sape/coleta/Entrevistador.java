@@ -3,7 +3,6 @@ package sape.coleta;
 public class Entrevistador {
     private String id;
     private String nome;
-    private Pesquisador pesquisador;
 
     public String getId() {
         return id;
@@ -21,9 +20,8 @@ public class Entrevistador {
         this.nome = nome;
     }
 
-    public Entrevistador(String id, String nome, Pesquisador pesquisador) {
+    public Entrevistador(String id, String nome) {
         this.id = id;
         this.nome = nome;
-        this.pesquisador = pesquisador;
     }
 }
