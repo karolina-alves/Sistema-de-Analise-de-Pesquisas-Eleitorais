@@ -1,9 +1,9 @@
 package sape.estatistica.model;
 
 import java.util.List;
-import sape.coleta.Entrevista;
-import sape.coleta.Participante;
-import sape.coleta.Resposta;
+import sape.model.Entrevista;
+import sape.model.Participante;
+import sape.model.Resposta;
 
 public class Analise {
     private static List<ResultadoPesquisa> listaResultadoPesquisa;

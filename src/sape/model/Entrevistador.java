@@ -1,4 +1,4 @@
-package sape.coleta;
+package sape.model;
 
 import java.io.Serializable;
 

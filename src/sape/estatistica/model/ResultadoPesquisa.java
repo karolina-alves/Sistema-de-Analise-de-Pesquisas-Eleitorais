@@ -2,7 +2,7 @@ package sape.estatistica.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import sape.coleta.Resposta;
+import sape.model.Resposta;
 import sape.model.Escolaridade;
 import sape.model.FaixaEtaria;
 import sape.model.FaixaRenda;
