@@ -1,8 +1,9 @@
 package sape.coleta;
-
 import sape.pesquisas.model.Pergunta;
 
-public class Resposta {
+import java.io.Serializable;
+
+public class Resposta implements Serializable{
     private String id;
     private Pergunta pergunta;
     private String opcaoEscolhida;

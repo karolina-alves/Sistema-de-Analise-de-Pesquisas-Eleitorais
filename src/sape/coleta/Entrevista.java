@@ -5,7 +5,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Entrevista {
+import java.io.Serializable;
+
+public class Entrevista implements Serializable {
     private String id;
     private Pesquisa pesquisa;
     private LocalDateTime dataHora;
