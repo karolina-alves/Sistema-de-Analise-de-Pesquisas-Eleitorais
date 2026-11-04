@@ -1,6 +1,9 @@
 package sape.coleta;
+package sape.model;
 
-public class Participante {
+import java.io.Serializable;
+
+public class Participante implements Serializable{
     private String id;
     private Genero genero;
     private FaixaEtaria faixaEtaria;

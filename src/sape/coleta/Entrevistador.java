@@ -1,6 +1,8 @@
 package sape.coleta;
 
-public class Entrevistador {
+import java.io.Serializable;
+
+public class Entrevistador implements Serializable {
     private String id;
     private String nome;
 
