@@ -1,11 +1,13 @@
 package sape.pesquisas.model;
 
 public class OpcaoResposta {
+    //atributos
     private int codigo;
     private String texto;
     private boolean neutraOuNula;
 
 
+    //metodos
     public int getCodigo() {
         return codigo;
     }
