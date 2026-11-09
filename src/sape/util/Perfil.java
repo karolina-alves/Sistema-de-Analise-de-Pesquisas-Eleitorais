@@ -1,4 +1,4 @@
-package sape.model;
+package sape.util;
 
 public enum Perfil {
     ADMINISTRADOR,

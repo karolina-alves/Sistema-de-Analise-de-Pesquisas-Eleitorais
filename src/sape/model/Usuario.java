@@ -1,23 +1,24 @@
 package sape.model;
 
-import java.io.Serializable;
+import sape.util.Perfil;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Usuario implements Serializable {
-    private String nome;
+public class Usuario extends Pessoa{
     private String email;
     private String senha;
     private boolean ativo;
     private List<Perfil> perfis;
 
     public Usuario(){
+        super();
         this.perfis = new ArrayList<>();
 
     }
 
     public Usuario(String nome, String email, String senha, List<Perfil> perfis){
-        this.nome = nome;
+        super(nome);
         this.email = email;
         this.senha = senha;
         this.ativo = true;
@@ -38,13 +39,6 @@ public class Usuario implements Serializable {
 
     public boolean temPerfil(Perfil perfil){
         return this.perfis.contains(perfil);
-    }
-
-    public String getNome(){
-        return nome;
-    }
-    public void setNome(String nome){
-        this.nome = nome;
     }
 
     public String getEmail(){
@@ -76,6 +70,11 @@ public class Usuario implements Serializable {
     }
     public void setPerfis(List<Perfil> perfis){
         this.perfis = perfis;
+    }
+
+    @Override
+    public String descricaoPapel(){
+        return "Usuário do sistema logado com o e-mail: " + this.email;
     }
 }
 

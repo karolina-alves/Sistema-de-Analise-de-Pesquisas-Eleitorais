@@ -1,14 +1,14 @@
 package sape.administracao.persistencia;
 
 import sape.model.Usuario;
-import sape.model.Perfil;
+import sape.util.Perfil;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UsuarioRepository {
 
-    private static final String ARQ = "Usuario.dat";
+    private static final String ARQ = "usuarios.dat";
 
 
     public void salvarUsuario(List<Usuario> usuario) {
@@ -30,7 +30,6 @@ public class UsuarioRepository {
         try (ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(file))) {
             List<Usuario> lista = (List<Usuario>) objectInputStream.readObject();
             if (lista.isEmpty()){
-                System.out.println("LIAASTA ESTA VAZIA");
                 return criarAdministrador();
             }
 
@@ -43,15 +42,12 @@ public class UsuarioRepository {
 
     private List<Usuario> criarAdministrador(){
         List<Usuario> listaInicial = new ArrayList<>();
-        System.out.println("CRIE O ADMINISTRADOR");
-        Usuario adminPadrao = new Usuario();
-        adminPadrao.setNome("Adminstrador");
-        adminPadrao.setEmail("admin@sape.com");
-        adminPadrao.setSenha("Admin12345");
-        adminPadrao.setAtivo(true);
-
         List<Perfil> perfis = new ArrayList<>();
         perfis.add(Perfil.ADMINISTRADOR);
+        Usuario adminPadrao = new Usuario("Administrador", "admin@sape.com", "Admin12345", perfis);
+
+
+
 
         adminPadrao.setPerfis(perfis);
 
