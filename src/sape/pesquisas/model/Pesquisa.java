@@ -2,8 +2,9 @@ package sape.pesquisas.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
-public class Pesquisa {
+public class Pesquisa implements Serializable{
     private String id;
     private String nome;
     private String dataInicio;

@@ -1,6 +1,6 @@
 package sape.pesquisas.model;
-
-public class PlanoAmostral {
+import java.io.Serializable;
+public class PlanoAmostral implements Serializable{
     private String descricao;
     private int metaMinimaPorEstrato;
 

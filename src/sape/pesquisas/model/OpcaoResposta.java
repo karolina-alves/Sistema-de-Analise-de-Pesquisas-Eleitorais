@@ -1,6 +1,7 @@
 package sape.pesquisas.model;
+import java.io.Serializable;
 
-public class OpcaoResposta {
+public class OpcaoResposta implements Serializable{
     //atributos
     private int codigo;
     private String texto;
