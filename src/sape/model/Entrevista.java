@@ -64,6 +64,10 @@ public class Entrevista implements Serializable {
         this.respostas = respostas;
     }
 
+    public Pesquisa getPesquisa() {return pesquisa;}
+
+    public void setPesquisa(Pesquisa pesquisa) {this.pesquisa = pesquisa;}
+
     public Entrevista(String id, Pesquisa pesquisa, Participante participante, Entrevistador entrevistador) {
         this.id = id;
         this.pesquisa = pesquisa;
