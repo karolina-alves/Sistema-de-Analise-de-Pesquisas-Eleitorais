@@ -4,8 +4,8 @@ import sape.administracao.excecoes.ParametroInvalidoException;
 import sape.administracao.excecoes.PermissaoNegadaException;
 import sape.administracao.persistencia.ParametroRepository;
 import sape.model.ParametroGlobal;
-import sape.model.Perfil;
-import sape.model.SessaoAtual;
+import sape.util.Perfil;
+import sape.util.SessaoAtual;
 
 import java.util.List;
 

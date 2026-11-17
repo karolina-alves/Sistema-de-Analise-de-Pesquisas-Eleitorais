@@ -2,9 +2,9 @@ package sape.administracao.service;
 
 import sape.administracao.excecoes.PermissaoNegadaException;
 import sape.administracao.persistencia.UsuarioRepository;
-import sape.model.Perfil;
+import sape.util.Perfil;
 import sape.model.Usuario;
-import sape.model.SessaoAtual;
+import sape.util.SessaoAtual;
 
 import java.util.List;
 

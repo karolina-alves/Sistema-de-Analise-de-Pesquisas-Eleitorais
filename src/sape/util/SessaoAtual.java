@@ -1,7 +1,6 @@
-package sape.model;
+package sape.util;
 
 import sape.administracao.excecoes.PermissaoNegadaException;
-import sape.model.Perfil;
 import sape.model.Usuario;
 
 public class SessaoAtual {
