@@ -24,7 +24,7 @@ public class ParametroService {
 
         //impede duplicação de parametros do mesmo tipo
         for ( ParametroGlobal parametroG : parametrosSistema){
-            if ( parametroG.getValor().equals(parametro.getTipoParametro()) && parametroG.getValor().equalsIgnoreCase(parametro.getValor())){
+            if ( parametroG.getTipoParametro().equalsIgnoreCase(parametro.getTipoParametro()) && parametroG.getValor().equalsIgnoreCase(parametro.getValor().trim())){
                 throw new ParametroInvalidoException("Este parâmetro ('" + parametro.getValor() + "') já está cadastrado.");
             }
         }
@@ -62,7 +62,7 @@ public class ParametroService {
             }
         }
 
-        if (parametroEncontrado == null) {
+        if (parametroEncontrado == null){
             throw new ParametroInvalidoException("Parâmetro não encontrado para exclusão.");
         }
 
@@ -81,7 +81,7 @@ public class ParametroService {
             throw new ParametroInvalidoException("O valor do parâmetro não pode estar vazio.");
         }
 
-        if (valor.length() < 2) {
+        if (valor.length() < 2){
             throw new ParametroInvalidoException("O valor do parâmetro deve ter pelo menos 2 caracteres.");
         }
 

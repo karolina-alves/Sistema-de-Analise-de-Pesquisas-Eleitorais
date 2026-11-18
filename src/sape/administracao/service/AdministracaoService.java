@@ -20,7 +20,7 @@ public class AdministracaoService {
         this.usuariosSistema = usuarioRepository.carregarUsuarios();
     }
 
-    //Cadastrando novos usuarios
+
     public void cadastrarUsuario(Usuario usuario) throws UsuarioInvalidoException, PermissaoNegadaException {
         SessaoAtual.getInstance().exigirPermissao(Perfil.ADMINISTRADOR);
         validarDados(usuario);
@@ -30,7 +30,6 @@ public class AdministracaoService {
             throw new UsuarioInvalidoException("Já existe um usuário com o e-mail " + usuario.getEmail());
         }
 
-        //Salvando o novo usuário no arquivo
         usuariosSistema.add(usuario);
         usuarioRepository.salvarUsuario(usuariosSistema);
     }
@@ -40,13 +39,14 @@ public class AdministracaoService {
         SessaoAtual.getInstance().exigirPermissao(Perfil.ADMINISTRADOR);
         Usuario usuario = buscarEmail(email);
 
+        //verificando se o usuario existe
         if (usuario == null){
             throw new UsuarioInvalidoException("Usuário não encontrado.");
         }
 
         // O administrador não pode excluior o seu próprio usuário enquanto esta logado
         if (usuario.getEmail().equals(SessaoAtual.getInstance().getUsuarioLogado().getEmail())){
-                throw new UsuarioInvalidoException("Você não pode excluir sua própria conta enquanto está logado.");
+            throw new UsuarioInvalidoException("Você não pode excluir sua própria conta enquanto está logado.");
         }
 
         usuariosSistema.remove(usuario);
@@ -54,16 +54,7 @@ public class AdministracaoService {
 
     }
 
-    public void alterarStatusUsuario(String email, boolean status) throws UsuarioInvalidoException, PermissaoNegadaException {
-        SessaoAtual.getInstance().exigirPermissao(Perfil.ADMINISTRADOR);
 
-        Usuario usuario = buscarEmail(email);
-        if (usuario == null){
-            throw new UsuarioInvalidoException("Usuário não encontrado.");
-        }
-    }
-
-    //Listando os usuários salvos
     public List<Usuario> listarUsuarios(){
         return usuariosSistema;
     }
@@ -77,21 +68,26 @@ public class AdministracaoService {
             throw new UsuarioInvalidoException("Usuário não encontrado.");
         }
 
-        //Alterando o nome
+        //Impede o administrador de desativar a propria conta enquanto esta logado
+        if (!novosDados.isAtivo() && usuario.getEmail().equalsIgnoreCase(SessaoAtual.getInstance().getUsuarioLogado().getEmail())){
+            throw new UsuarioInvalidoException("Você não pode desativar sua própria conta enquanto está logado.");
+        }
+
+
         if (novosDados.getNome() != null && !novosDados.getNome().trim().isEmpty()){
             usuario.setNome(novosDados.getNome());
         }
 
+        //impede que o campo do email fique vazio
+        if (novosDados.getEmail() == null || novosDados.getEmail().trim().isEmpty()){
+            throw new UsuarioInvalidoException("O e-mail não pode ficar vazio.");
+        }
+
         //Alterando email, verificando se está no padrão e se já não existe no sistema
-        if (novosDados.getEmail() != null && !novosDados.getEmail().trim().isEmpty() && !novosDados.getEmail().trim().equalsIgnoreCase(email)){
-            String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        if (!novosDados.getEmail().trim().isEmpty() && !novosDados.getEmail().trim().equalsIgnoreCase(email)){
+            validarEmail(novosDados.getEmail());
 
-            //Verificando se o email é válido
-            if (!novosDados.getEmail().matches(emailRegex)){
-                throw new UsuarioInvalidoException("O formato do e-mail é inválido.");
-            }
 
-            //Verificando se o e-mail ja esta sendo usado
             if (buscarEmail(novosDados.getEmail()) != null){
                 throw new UsuarioInvalidoException("E-mail já cadastrado.");
             }
@@ -101,18 +97,20 @@ public class AdministracaoService {
 
         //Alterando a senha
         if (novosDados.getSenha() != null && !novosDados.getSenha().trim().isEmpty()){
-
-            String senhaRegex = "^(?=.*[a-zA-Z])(?=.*[0-9]).{8,}$";
-            if (!novosDados.getSenha().matches(senhaRegex)){
-                throw new UsuarioInvalidoException("Senha inválida.");
-            }
+            validarSenha(novosDados.getSenha());
 
             usuario.setSenha(novosDados.getSenha());
         }
 
+        //Verificando se tem pelo menos um perfil selecionado
         if ( novosDados.getPerfis() != null && !novosDados.getPerfis().isEmpty()){
             usuario.setPerfis(novosDados.getPerfis());
+        } else{
+            throw new UsuarioInvalidoException("O usuário deve possuir pelo menos um perfil de acesso.");
         }
+
+
+        usuario.setAtivo(novosDados.isAtivo());
 
         usuarioRepository.salvarUsuario(usuariosSistema);
     }
@@ -148,10 +146,33 @@ public class AdministracaoService {
     }
 
     private void validarDados(Usuario usuario) throws UsuarioInvalidoException {
-        //verificando se o formato de e-mail é válido
+        if (usuario == null){
+            throw new UsuarioInvalidoException("Dados do usuário inválidos.");
+        }
+
+        if (usuario.getNome() == null || usuario.getNome().trim().isEmpty()){
+            throw new UsuarioInvalidoException("O nome do usuário não pode estar vazio.");
+        }
+
+        validarEmail(usuario.getEmail());
+        validarSenha(usuario.getSenha());
+
+        if (usuario.getPerfis() == null || usuario.getPerfis().isEmpty()){
+            throw new UsuarioInvalidoException("Selecione pelo menos um perfil de acesso para o usuário.");
+        }
+    }
+
+    private void validarEmail(String email) throws UsuarioInvalidoException {
         String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-        if ( usuario.getEmail() == null || !usuario.getEmail().matches(emailRegex)){
+        if (email == null || !email.trim().matches(emailRegex)){
             throw new UsuarioInvalidoException("O formato do e-mail é inválido. Exemplo correto: nome@email.com");
+        }
+    }
+
+    private void validarSenha(String senha) throws UsuarioInvalidoException {
+        String senhaRegex = "^(?=.*[a-zA-Z])(?=.*[0-9]).{8,}$";
+        if (senha == null || !senha.matches(senhaRegex)){
+            throw new UsuarioInvalidoException("A senha deve ter no mínimo 8 caracteres, contendo letras e números.");
         }
     }
 
