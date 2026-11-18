@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="520.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sape.administracao.gui.UsuariosController">
+
+    <top>
+        <Label text="Gerenciamento de Usuários" BorderPane.alignment="CENTER">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+            <BorderPane.margin>
+                <Insets bottom="10.0" top="10.0" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <!-- FORMULÁRIO (Esquerda) -->
+    <left>
+        <VBox spacing="10.0" prefWidth="250.0" BorderPane.alignment="CENTER" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+
+            <Label text="Dados do Usuário">
+                <font><Font name="System Bold" size="14.0" /></font>
+            </Label>
+
+            <TextField fx:id="campoNome" promptText="Nome Completo" />
+            <TextField fx:id="campoEmail" promptText="E-mail" />
+            <PasswordField fx:id="campoSenha" promptText="Senha" />
+
+            <CheckBox fx:id="chkAtivo" text="Usuário Ativo" selected="true" />
+
+            <Label text="Perfis de Acesso">
+                <font><Font name="System Bold" size="12.0" /></font>
+                <VBox.margin><Insets top="10.0" /></VBox.margin>
+            </Label>
+
+            <CheckBox fx:id="chkAdmin" text="Administrador" />
+            <CheckBox fx:id="chkPesq" text="Pesquisador" />
+            <CheckBox fx:id="chkAnalista" text="Analista Estatístico" />
+
+            <HBox spacing="10.0" alignment="CENTER">
+                <VBox.margin><Insets top="15.0" /></VBox.margin>
+                <Button text="Salvar" onAction="#salvarUsuario" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+                <Button text="Limpar" onAction="#limparFormulario" />
+                <Button text="Excluir" onAction="#excluirUsuario" style="-fx-background-color: #dc3545; -fx-text-fill: white;" />
+            </HBox>
+
+            <Label fx:id="labelMensagem" wrapText="true">
+                <VBox.margin><Insets top="10.0" /></VBox.margin>
+            </Label>
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Button text="Voltar ao Menu" onAction="#voltarMenu" prefWidth="Infinity" />
+
+        </VBox>
+    </left>
+
+    <!-- PESQUISA E TABELA -->
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" />
+            </BorderPane.margin>
+
+            <!-- Barra de Pesquisa por Múltiplos Critérios -->
+            <HBox spacing="8.0" alignment="CENTER_LEFT" style="-fx-background-color: #e9ecef; -fx-padding: 10; -fx-background-radius: 5;">
+                <Label text="Filtrar:">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <TextField fx:id="buscaNome" promptText="Nome..." prefWidth="140.0" />
+                <ComboBox fx:id="buscaPerfil" promptText="Perfil" prefWidth="135.0" />
+                <ComboBox fx:id="buscaStatus" promptText="Status" prefWidth="110.0" />
+                <Button text="Pesquisar" onAction="#realizarPesquisa" style="-fx-background-color: #0052cc; -fx-text-fill: white;" />
+                <Button text="Limpar" onAction="#limparPesquisa" />
+            </HBox>
+
+            <TableView fx:id="tabelaUsuarios" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNome" text="Nome" prefWidth="170.0" />
+                    <TableColumn fx:id="colEmail" text="E-mail" prefWidth="190.0" />
+                    <TableColumn fx:id="colPerfis" text="Perfis" prefWidth="150.0" />
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="80.0" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

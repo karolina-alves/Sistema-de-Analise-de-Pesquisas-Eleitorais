@@ -74,4 +74,8 @@ public class Pesquisa implements Serializable {
     public List<Pergunta> getListaPerguntas() { return listaPerguntas; }
     public List<Regiao> getListaRegioes() { return listaRegioes; }
     public Usuario getResponsavel() { return responsavel; }
+    public int getQtdRealizadaEntrevistados() { return qtdRealizadaEntrevistados; }
+    public void setQtdRealizadaEntrevistados(int qtdRealizadaEntrevistados) {
+        this.qtdRealizadaEntrevistados = qtdRealizadaEntrevistados;
+    }
 }

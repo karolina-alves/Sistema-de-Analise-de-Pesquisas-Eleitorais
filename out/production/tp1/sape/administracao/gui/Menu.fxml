@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="12.0" prefHeight="520.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sape.administracao.gui.MenuController"
+      style="-fx-background-color: #f4f4f4;">
+
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0"/>
+    </padding>
+
+    <Label text="Menu Principal - SAPE">
+        <font>
+            <Font name="System Bold" size="24.0"/>
+        </font>
+    </Label>
+
+    <Label fx:id="labelBemVindo" text="Bem-vindo(a)!" textFill="#333333">
+        <font>
+            <Font size="16.0"/>
+        </font>
+    </Label>
+
+    <Label fx:id="labelPerfis" text="Perfis: []" textFill="#666666">
+        <VBox.margin>
+            <Insets bottom="15.0" />
+        </VBox.margin>
+        <font>
+            <Font size="13.0"/>
+        </font>
+    </Label>
+
+    <!-- Botões do Módulo 1 (Administração) -->
+    <Button fx:id="btnUsuarios" onAction="#abrirAdministrarUsuarios" text="Administrar Usuários"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <Button fx:id="btnParametros" onAction="#abrirConfigurarParametros" text="Configurações de Parâmetros"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <Button fx:id="btnRelatorios" onAction="#abrirRelatorios" text="Relatórios Administrativos"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <!-- Botões dos demais módulos (para integração com o grupo e validação de perfil) -->
+    <Button fx:id="btnPesquisas" onAction="#abrirModuloPesquisas" text="Módulo de Pesquisas"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <Button fx:id="btnColeta" onAction="#abrirModuloColeta" text="Módulo de Coleta e Amostra"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <Button fx:id="btnEstatistica" onAction="#abrirModuloEstatistica" text="Análise Estatística e Relatórios"
+            prefWidth="260.0" prefHeight="38.0"/>
+
+    <Button onAction="#fazerLogout" text="Sair (Logout)"
+            prefWidth="260.0" prefHeight="38.0" style="-fx-text-fill: red;">
+        <VBox.margin>
+            <Insets top="10.0" />
+        </VBox.margin>
+    </Button>
+
+</VBox>
