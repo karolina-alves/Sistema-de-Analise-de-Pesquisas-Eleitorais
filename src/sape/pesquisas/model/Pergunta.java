@@ -1,34 +1,24 @@
 package sape.pesquisas.model;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.io.Serializable;
 
 public abstract class Pergunta implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String id;
     private String enunciado;
     private int ordem;
     protected List<OpcaoResposta> opcoes;
     private boolean obrigatoria;
 
-    public String getId() {
-        return id;
-    }
-    public void setId(String id) {
+    public Pergunta(String id, String enunciado, int ordem) {
         this.id = id;
-    }
-
-    public String getEnunciado() {
-        return enunciado;
-    }
-    public void setEnunciado(String enunciado) {
         this.enunciado = enunciado;
-    }
-
-    public int getOrdem() {
-        return ordem;
-    }
-    public void setOrdem(int ordem) {
         this.ordem = ordem;
+        this.opcoes = new ArrayList<>();
     }
 
     public boolean isObrigatoria() {return obrigatoria;}
@@ -62,4 +52,11 @@ public abstract class Pergunta implements Serializable {
         }
         return Objects.hash(this.enunciado);
     }
+    public void adicionarOpcao(OpcaoResposta opcao) {
+        this.opcoes.add(opcao);
+    }
+
+    public String getId() { return id; }
+    public String getEnunciado() { return enunciado; }
+    public int getOrdem() { return ordem; }
 }

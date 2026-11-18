@@ -1,10 +1,15 @@
 package sape.pesquisas.model;
 
+import sape.model.Regiao;
+import sape.model.Usuario;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.Serializable;
 
-public class Pesquisa implements Serializable{
+public class Pesquisa implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String id;
     private String nome;
     private String dataInicio;
@@ -15,13 +20,14 @@ public class Pesquisa implements Serializable{
     private SituacaoPesquisaEnum situacao;
     private TipoPesquisaEnum tipoPesquisa;
 
-    // Agregações e Composições
     private PlanoAmostral planoAmostral;
     private List<Pergunta> listaPerguntas;
+    private List<Regiao> listaRegioes;
+    private Usuario responsavel;
 
     public Pesquisa(String id, String nome, String dataInicio, String dataFim,
                     int qtdPrevistaEntrevistados, CargoEnum cargo,
-                    TipoPesquisaEnum tipoPesquisa) {
+                    TipoPesquisaEnum tipoPesquisa, Usuario responsavel) {
         this.id = id;
         this.nome = nome;
         this.dataInicio = dataInicio;
@@ -31,83 +37,41 @@ public class Pesquisa implements Serializable{
         this.cargo = cargo;
         this.tipoPesquisa = tipoPesquisa;
         this.situacao = SituacaoPesquisaEnum.PLANEJADA;
+        this.responsavel = responsavel;
         this.listaPerguntas = new ArrayList<>();
+        this.listaRegioes = new ArrayList<>();
     }
 
-
-    //getters e setters
-    public String getId() {
-        return id;
-    }
-    public void setId(String id) {
-        this.id = id;
+    public void adicionarPergunta(Pergunta pergunta) {
+        this.listaPerguntas.add(pergunta);
     }
 
-    public String getNome() {
-        return nome;
-    }
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void associarRegiao(Regiao regiao) {
+        this.listaRegioes.add(regiao);
     }
 
-    public String getDataInicio() {
-        return dataInicio;
-    }
-    public void setDataInicio(String dataInicio) {
-        this.dataInicio = dataInicio;
+    public double calcularPercentual() {
+        if (qtdPrevistaEntrevistados == 0) return 0.0;
+        return ((double) qtdRealizadaEntrevistados / qtdPrevistaEntrevistados) * 100.0;
     }
 
-    public String getDataFim() {
-        return dataFim;
-    }
-    public void setDataFim(String dataFim) {
-        this.dataFim = dataFim;
+    public boolean validarMetaAmostral() {
+        return qtdRealizadaEntrevistados >= qtdPrevistaEntrevistados;
     }
 
-    public int getQtdPrevistaEntrevistados() {
-        return qtdPrevistaEntrevistados;
-    }
-    public void setQtdPrevistaEntrevistados(int qtdPrevistaEntrevistados) {
-        this.qtdPrevistaEntrevistados = qtdPrevistaEntrevistados;
-    }
-
-    public int getQtdRealizadaEntrevistados() {
-        return qtdRealizadaEntrevistados;
-    }
-    public void setQtdRealizadaEntrevistados(int qtdRealizadaEntrevistados) {
-        this.qtdRealizadaEntrevistados = qtdRealizadaEntrevistados;
-    }
-
-    public CargoEnum getCargo() {
-        return cargo;
-    }
-    public void setCargo(CargoEnum cargo) {
-        this.cargo = cargo;
-    }
-
-    public SituacaoPesquisaEnum getSituacao() {
-        return situacao;
-    }
-    public void setSituacao(SituacaoPesquisaEnum situacao) {
-        this.situacao = situacao;
-    }
-
-    public TipoPesquisaEnum getTipoPesquisa() {
-        return tipoPesquisa;
-    }
-    public void setTipoPesquisa(TipoPesquisaEnum tipoPesquisa) {
-        this.tipoPesquisa = tipoPesquisa;
-    }
-
-    public PlanoAmostral getPlanoAmostral() {
-        return planoAmostral;
-    }
-    public void setPlanoAmostral(PlanoAmostral planoAmostral) {
-        this.planoAmostral = planoAmostral;
-    }
-
-    public List<Pergunta> getListaPerguntas() {
-        return listaPerguntas;
-    }
-
+    // getters e setters
+    public String getId() { return id; }
+    public String getNome() { return nome; }
+    public String getDataInicio() { return dataInicio; }
+    public String getDataFim() { return dataFim; }
+    public int getQtdPrevistaEntrevistados() { return qtdPrevistaEntrevistados; }
+    public CargoEnum getCargo() { return cargo; }
+    public SituacaoPesquisaEnum getSituacao() { return situacao; }
+    public void setSituacao(SituacaoPesquisaEnum situacao) { this.situacao = situacao; }
+    public TipoPesquisaEnum getTipoPesquisa() { return tipoPesquisa; }
+    public PlanoAmostral getPlanoAmostral() { return planoAmostral; }
+    public void setPlanoAmostral(PlanoAmostral planoAmostral) { this.planoAmostral = planoAmostral; }
+    public List<Pergunta> getListaPerguntas() { return listaPerguntas; }
+    public List<Regiao> getListaRegioes() { return listaRegioes; }
+    public Usuario getResponsavel() { return responsavel; }
 }
