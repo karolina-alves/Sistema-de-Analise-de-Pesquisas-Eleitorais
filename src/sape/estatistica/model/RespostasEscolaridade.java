@@ -1,7 +1,7 @@
 package sape.estatistica.model;
 
 import java.util.List;
-import sape.coleta.Resposta;
+import sape.model.Resposta;
 import sape.model.Escolaridade;
 
 public class RespostasEscolaridade{

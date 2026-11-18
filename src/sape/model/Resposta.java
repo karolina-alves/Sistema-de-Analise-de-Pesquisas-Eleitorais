@@ -1,4 +1,4 @@
-package sape.coleta;
+package sape.model;
 import sape.pesquisas.model.Pergunta;
 
 import java.io.Serializable;

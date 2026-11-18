@@ -1,4 +1,4 @@
-package sape.coleta;
+package sape.model;
 
 public enum StatusEntrevista {
     PLANEJADA,

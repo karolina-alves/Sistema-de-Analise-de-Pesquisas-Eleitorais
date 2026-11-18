@@ -1,5 +1,4 @@
 package sape.pesquisas.model;
-
 import java.io.Serializable;
 
 public class OpcaoResposta implements Serializable {
