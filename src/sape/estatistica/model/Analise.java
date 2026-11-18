@@ -1,35 +1,46 @@
 package sape.estatistica.model;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import sape.model.Entrevista;
 import sape.model.Participante;
 import sape.model.Resposta;
 
 public class Analise {
-    private static List<ResultadoPesquisa> listaResultadoPesquisa;
+    private static List<ResultadoPesquisa> listaResultadoPesquisa = new ArrayList<>();
 
-    public Analise(List<Entrevista> entrevista) {
-        for(Entrevista entrevistado: entrevista){
-            int idPesquisaExiste = 0;
-            int idPesquisa = entrevistado.getPesquisa.getId();
+    public Analise(List<Entrevista> entrevistas) {
+        if (entrevistas == null) return;
+        listaResultadoPesquisa.clear();
 
-            for(int i = 0; i < listaResultadoPesquisa.size(); i++){
-                if(listaResultadoPesquisa.get(i).getIdPesquisa() == idPesquisa){
+        for (Entrevista entrevistado : entrevistas) {
+            if (entrevistado == null || entrevistado.getPesquisa() == null) continue;
+
+            boolean idPesquisaExiste = false;
+            String idPesquisa = entrevistado.getPesquisa().getId();
+
+            for (int i = 0; i < listaResultadoPesquisa.size(); i++) {
+                if (Objects.equals(listaResultadoPesquisa.get(i).getIdPesquisa(), idPesquisa)) {
                     IteraColeta(entrevistado, listaResultadoPesquisa.get(i));
-                    idPesquisaExiste = 1;
+                    idPesquisaExiste = true;
+                    break;
                 }
             }
 
-            if (idPesquisaExiste == 0){
-                listaResultadoPesquisa.add(new ResultadoPesquisa(idPesquisa));
-                IteraColeta(entrevistado, listaResultadoPesquisa.get(listaResultadoPesquisa.size() - 1));
+            if (!idPesquisaExiste) {
+                ResultadoPesquisa novoResultado = new ResultadoPesquisa(idPesquisa);
+                listaResultadoPesquisa.add(novoResultado);
+                IteraColeta(entrevistado, novoResultado);
             }
         }
     }
 
-    private void IteraColeta(Entrevista entrevista, ResultadoPesquisa resultadoPesquisa){
+    private void IteraColeta(Entrevista entrevista, ResultadoPesquisa resultadoPesquisa) {
         Participante participante = entrevista.getParticipante();
-        for (Resposta resposta: entrevista.getRespostas()){
+        if (participante == null || entrevista.getRespostas() == null) return;
+
+        for (Resposta resposta : entrevista.getRespostas()) {
             resultadoPesquisa.addRespostaEscolaridade(resposta, participante.getEscolaridade());
             resultadoPesquisa.addRespostaFaixaEtaria(resposta, participante.getFaixaEtaria());
             resultadoPesquisa.addRespostaFaixaRenda(resposta, participante.getFaixaRenda());

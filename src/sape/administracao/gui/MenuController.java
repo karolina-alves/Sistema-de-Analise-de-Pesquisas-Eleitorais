@@ -79,7 +79,7 @@ public class MenuController {
 
     @FXML
     public void abrirModuloColeta(ActionEvent event) {
-        mostrarAvisoIntegracao("Módulo de Coleta e Amostra");
+        GerenciadorTelas.trocarTela(event, "/sape/coleta/gui/Coleta.fxml", "Módulo de Coleta e Amostra");
     }
 
     @FXML

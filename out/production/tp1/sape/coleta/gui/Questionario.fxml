@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="500.0" prefWidth="720.0"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sape.coleta.gui.QuestionarioController">
+
+    <top>
+        <VBox spacing="5.0" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+            <Label fx:id="lblTituloEntrevista" text="Aplicação de Questionário">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+            <Label fx:id="lblStatusEntrevista" text="Status: EM_ANDAMENTO" textFill="#555555" />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0" /></padding>
+
+            <Label text="1. Selecione a Pergunta (* = Obrigatória):">
+                <font><Font name="System Bold" size="13.0" /></font>
+            </Label>
+            <ComboBox fx:id="comboPergunta" promptText="Escolha uma pergunta da pesquisa" prefWidth="690.0" />
+
+            <HBox spacing="10.0">
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <Label text="2. Opção de Resposta:" />
+                    <ComboBox fx:id="comboOpcao" promptText="Selecione uma opção" prefWidth="450.0" />
+                    <TextField fx:id="campoTextoLivre" promptText="Ou digite a resposta (caso a pergunta não tenha opções pré-cadastradas)" />
+                </VBox>
+
+                <VBox spacing="5.0" prefWidth="200.0">
+                    <Label text="3. Classificação:" />
+                    <ComboBox fx:id="comboTipoResposta" prefWidth="200.0" />
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button fx:id="btnSalvarResposta" text="Registrar Resposta" onAction="#salvarResposta"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+            </HBox>
+
+            <Separator />
+
+            <Label text="Respostas Registradas nesta Entrevista:">
+                <font><Font name="System Bold" size="13.0" /></font>
+            </Label>
+
+            <TableView fx:id="tabelaRespostas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPergunta" text="Pergunta" prefWidth="340.0" />
+                    <TableColumn fx:id="colResposta" text="Resposta Escolhida" prefWidth="220.0" />
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110.0" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <Button fx:id="btnFinalizar" text="Finalizar Entrevista" onAction="#finalizarEntrevista"
+                        style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button text="Fechar" onAction="#fecharJanela" />
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

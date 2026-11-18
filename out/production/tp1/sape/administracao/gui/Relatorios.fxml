@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" prefHeight="500.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sape.administracao.gui.RelatoriosController"
+      style="-fx-background-color: #f4f4f4;">
+
+    <padding>
+        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0"/>
+    </padding>
+
+    <Label text="Relatório Administrativo do Sistema">
+        <font>
+            <Font name="System Bold" size="22.0"/>
+        </font>
+    </Label>
+
+    <HBox spacing="15.0" alignment="CENTER">
+        <Button text="Atualizar Relatório" onAction="#gerarDados" style="-fx-background-color: #0052cc; -fx-text-fill: white;" />
+        <Label fx:id="labelMensagem" />
+    </HBox>
+
+    <TextArea fx:id="areaRelatorio" editable="false" prefHeight="300.0" prefWidth="500.0"
+              style="-fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 14px;" />
+
+    <Button text="Voltar ao Menu" onAction="#voltarMenu" prefWidth="200.0" />
+
+</VBox>
