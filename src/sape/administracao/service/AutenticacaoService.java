@@ -19,19 +19,17 @@ public class AutenticacaoService {
 
         for ( Usuario usuario : usuariosCadastrados){
             if ( usuario.getEmail() != null && usuario.getEmail().equals(email) && usuario.getSenha() != null && usuario.getSenha().equals(senha) ){
-                //Verificando se o usuário esta ativo
                 if (!usuario.isAtivo()){
                     throw new UsuarioInvalidoException("Acesso negado: Este usuário está desativado.");
                 }
                 SessaoAtual.getInstance().setUsuarioLogado(usuario);
-                return; //encerrando o metodo
+                return;
             }
         }
 
         throw new UsuarioInvalidoException("E-mail ou senha incorretos.");
     }
 
-    //deslogando o usuario do sistema
     public void Logout(){
         SessaoAtual.getInstance().setUsuarioLogado(null);
     }

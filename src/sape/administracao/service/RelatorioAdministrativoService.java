@@ -25,6 +25,7 @@ public class RelatorioAdministrativoService {
         int pesquisadores = 0;
         int analistas = 0;
 
+
         for (Usuario usuario :usuariosCadastrados){
             if ( usuario.isAtivo()){
                 ativos++;
@@ -43,11 +44,7 @@ public class RelatorioAdministrativoService {
             }
         }
 
-        String relatorio = "=================================================\n";
-        relatorio += "          RELATÓRIO GERAL DE USUÁRIOS          \n";
-        relatorio += "=================================================\n\n";
-
-        relatorio += "TOTAL DE USUÁRIOS NO SISTEMA: " + usuariosCadastrados.size() + "\n";
+        String relatorio = "\n\nTOTAL DE USUÁRIOS NO SISTEMA: " + usuariosCadastrados.size() + "\n";
         relatorio += " -> Usuários Ativos: " + ativos + "\n";
         relatorio += " -> Usuários Inativos: " + inativos + "\n\n";
 
@@ -56,7 +53,6 @@ public class RelatorioAdministrativoService {
         relatorio += " -> Pesquisadores: " + pesquisadores + "\n";
         relatorio += " -> Analistas Estatísticos: " + analistas + "\n";
 
-        relatorio += "=================================================\n";
 
         return relatorio;
 

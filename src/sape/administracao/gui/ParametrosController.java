@@ -15,7 +15,9 @@ import sape.model.Regiao;
 import sape.model.Escolaridade;
 import sape.model.FaixaEtaria;
 import sape.model.FaixaRenda;
+import sape.model.Genero;
 
+import java.lang.reflect.GenericArrayType;
 import java.util.List;
 
 public class ParametrosController {
@@ -35,7 +37,7 @@ public class ParametrosController {
     public void initialize() {
         this.parametroService = new ParametroService();
 
-        comboTipo.getItems().addAll("Regiao", "Escolaridade", "Faixa Etaria", "Faixa de Renda");
+        comboTipo.getItems().addAll("Regiao", "Escolaridade", "Faixa Etaria", "Faixa de Renda", "Genero");
 
         colTipo.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getTipoParametro()));
         colValor.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getValor()));
@@ -78,6 +80,7 @@ public class ParametrosController {
         labelMensagem.setText("");
 
         if (tipo == null){
+            limparFormulario();
             mensagemErro("Selecione o tipo de parâmetro.");
             return;
         }
@@ -86,8 +89,8 @@ public class ParametrosController {
             ParametroGlobal selecionado = tabelaParametros.getSelectionModel().getSelectedItem();
 
             if (selecionado != null){
-                // É uma edição
                 parametroService.editarParametro(selecionado, valor);
+                limparFormulario();
                 mensagemSucesso("Parâmetro atualizado com sucesso!");
             } else{
                 ParametroGlobal novoParametro = null;
@@ -105,14 +108,18 @@ public class ParametrosController {
                     case "Faixa de Renda":
                         novoParametro = new FaixaRenda(valor);
                         break;
+                    case "Genero":
+                        novoParametro = new Genero(valor);
+                        break;
                 }
 
                 if (novoParametro != null){
                     parametroService.cadastrarParametro(novoParametro);
+                    limparFormulario();
                     mensagemSucesso("Parâmetro cadastrado com sucesso!");
                 }
             }
-            limparFormulario();
+
             atualizarTabela();
         } catch (ParametroInvalidoException | PermissaoNegadaException e) {
             mensagemErro(e.getMessage());

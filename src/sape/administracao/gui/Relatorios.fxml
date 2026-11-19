@@ -21,7 +21,7 @@
     </Label>
 
     <HBox spacing="15.0" alignment="CENTER">
-        <Button text="Atualizar Relatório" onAction="#gerarDados" style="-fx-background-color: #0052cc; -fx-text-fill: white;" />
+
         <Label fx:id="labelMensagem" />
     </HBox>
 

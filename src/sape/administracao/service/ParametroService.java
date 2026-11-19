@@ -22,7 +22,6 @@ public class ParametroService {
         SessaoAtual.getInstance().exigirPermissao(Perfil.ADMINISTRADOR);
         validarParametro(parametro.getValor());
 
-        //impede duplicação de parametros do mesmo tipo
         for ( ParametroGlobal parametroG : parametrosSistema){
             if ( parametroG.getTipoParametro().equalsIgnoreCase(parametro.getTipoParametro()) && parametroG.getValor().equalsIgnoreCase(parametro.getValor().trim())){
                 throw new ParametroInvalidoException("Este parâmetro ('" + parametro.getValor() + "') já está cadastrado.");
@@ -37,7 +36,6 @@ public class ParametroService {
         SessaoAtual.getInstance().exigirPermissao(Perfil.ADMINISTRADOR);
         validarParametro(valor);
 
-        //verifica se editar vai causar duplicação no sistema
         for ( ParametroGlobal parametroG : parametrosSistema){
             if ( parametroG.getTipoParametro().equals(parametro.getTipoParametro()) && parametroG.getValor().equalsIgnoreCase(valor)){
                 throw new ParametroInvalidoException("Já existe um parâmetro com esse nome. Escolha outro valor.");
@@ -75,7 +73,6 @@ public class ParametroService {
     }
 
 
-    //METODO DE VALIDAÇÃO
     private void validarParametro(String valor) throws ParametroInvalidoException {
         if (valor == null || valor.trim().isEmpty()){
             throw new ParametroInvalidoException("O valor do parâmetro não pode estar vazio.");
