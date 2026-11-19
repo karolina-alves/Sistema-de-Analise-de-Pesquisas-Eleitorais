@@ -22,4 +22,9 @@ public class OpcaoResposta implements Serializable {
 
     public boolean isNeutraOuNula() { return neutraOuNula; }
     public void setNeutraOuNula(boolean neutraOuNula) { this.neutraOuNula = neutraOuNula; }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + texto + (neutraOuNula ? " (Neutra/Nula)" : "");
+    }
 }
