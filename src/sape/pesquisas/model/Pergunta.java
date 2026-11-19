@@ -59,4 +59,15 @@ public abstract class Pergunta implements Serializable {
     public String getId() { return id; }
     public String getEnunciado() { return enunciado; }
     public int getOrdem() { return ordem; }
+
+    public void removerOpcao(OpcaoResposta opcao) {
+        this.opcoes.remove(opcao);
+    }
+
+    @Override
+    public String toString() {
+        String tipo = (this instanceof PerguntaMultiplaEscolha) ? "Múltipla Escolha" : "Escolha Única";
+        String obrig = obrigatoria ? " [Obrigatória]" : " [Opcional]";
+        return ordem + ". " + enunciado + " (" + tipo + ")" + obrig;
+    }
 }

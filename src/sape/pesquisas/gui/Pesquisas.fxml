@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="560.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sape.pesquisas.gui.PesquisasController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #ffffff; -fx-border-color: #dddddd; -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="10.0" bottom="10.0" left="20.0" right="20.0"/></padding>
+            <Label text="Módulo de Pesquisas Eleitorais">
+                <font><Font name="System Bold" size="20.0"/></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="labelPesquisaAtiva" text="Nenhuma pesquisa selecionada" textFill="#0052cc">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Button text="Voltar ao Menu" onAction="#voltarMenu"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- cadastro, situação e consulta (aba 1) -->
+            <Tab text="1. Pesquisas e Consulta">
+                <BorderPane>
+                    <left>
+                        <ScrollPane fitToWidth="true" prefWidth="280.0" style="-fx-background-color: #f4f4f4;">
+                            <VBox spacing="8.0" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+                                <Label text="Dados da Pesquisa">
+                                    <font><Font name="System Bold" size="14.0"/></font>
+                                </Label>
+
+                                <TextField fx:id="campoId" promptText="Código (Ex: PESQ-01)"/>
+                                <TextField fx:id="campoNome" promptText="Nome da Pesquisa"/>
+                                <ComboBox fx:id="comboCargo" promptText="Cargo Disputado" maxWidth="Infinity"/>
+                                <ComboBox fx:id="comboTipo" promptText="Tipo de Pesquisa" maxWidth="Infinity"/>
+
+                                <Label text="Período de Coleta:"/>
+                                <HBox spacing="6.0">
+                                    <DatePicker fx:id="dataInicioPicker" promptText="Início"/>
+                                    <DatePicker fx:id="dataFimPicker" promptText="Fim"/>
+                                </HBox>
+
+                                <TextField fx:id="campoAmostraPrevista" promptText="Amostra Prevista (Ex: 1000)"/>
+                                <TextField fx:id="campoDescricaoPlano" promptText="Plano Amostral (Descrição)"/>
+                                <TextField fx:id="campoMetaEstrato" promptText="Meta Mínima por Estrato (Ex: 100)"/>
+
+                                <HBox spacing="8.0" alignment="CENTER">
+                                    <VBox.margin><Insets top="8.0"/></VBox.margin>
+                                    <Button text="Salvar" onAction="#salvarPesquisa" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+                                    <Button text="Limpar" onAction="#limparFormulario"/>
+                                    <Button text="Excluir" onAction="#excluirPesquisa" style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+                                </HBox>
+
+                                <Separator><VBox.margin><Insets top="6.0" bottom="6.0"/></VBox.margin></Separator>
+
+                                <Label text="Alterar Situação Operacional">
+                                    <font><Font name="System Bold" size="12.0"/></font>
+                                </Label>
+                                <HBox spacing="6.0">
+                                    <ComboBox fx:id="comboSituacao" promptText="Nova Situação" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    <Button text="Aplicar" onAction="#alterarSituacao" style="-fx-background-color: #0052cc; -fx-text-fill: white;"/>
+                                </HBox>
+
+                                <Label fx:id="labelMensagem" wrapText="true">
+                                    <VBox.margin><Insets top="6.0"/></VBox.margin>
+                                </Label>
+                            </VBox>
+                        </ScrollPane>
+                    </left>
+
+                    <center>
+                        <VBox spacing="10.0">
+                            <padding><Insets top="10.0" bottom="10.0" left="10.0" right="10.0"/></padding>
+
+                            <HBox spacing="8.0" alignment="CENTER_LEFT" style="-fx-background-color: #e9ecef; -fx-padding: 10; -fx-background-radius: 5;">
+                                <Label text="Filtrar:"><font><Font name="System Bold" size="12.0"/></font></Label>
+                                <TextField fx:id="buscaTexto" promptText="Código ou nome..." prefWidth="130.0"/>
+                                <ComboBox fx:id="buscaCargo" promptText="Cargo" prefWidth="120.0"/>
+                                <ComboBox fx:id="buscaTipo" promptText="Tipo" prefWidth="120.0"/>
+                                <ComboBox fx:id="buscaSituacao" promptText="Situação" prefWidth="110.0"/>
+                                <Button text="Pesquisar" onAction="#filtrarPesquisas" style="-fx-background-color: #0052cc; -fx-text-fill: white;"/>
+                                <Button text="Limpar" onAction="#limparFiltros"/>
+                            </HBox>
+
+                            <TableView fx:id="tabelaPesquisas" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colId" text="Código" prefWidth="80.0"/>
+                                    <TableColumn fx:id="colNome" text="Nome" prefWidth="165.0"/>
+                                    <TableColumn fx:id="colCargo" text="Cargo" prefWidth="110.0"/>
+                                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="115.0"/>
+                                    <TableColumn fx:id="colSituacao" text="Situação" prefWidth="95.0"/>
+                                    <TableColumn fx:id="colAmostra" text="Amostra" prefWidth="80.0"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- questionários e perguntas (aba 2) -->
+            <Tab text="2. Questionário e Perguntas">
+                <HBox spacing="15.0">
+                    <padding><Insets top="15.0" bottom="15.0" left="15.0" right="15.0"/></padding>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+                        <Label text="Perguntas da Pesquisa Selecionada">
+                            <font><Font name="System Bold" size="14.0"/></font>
+                        </Label>
+                        <TextField fx:id="campoEnunciadoPergunta" promptText="Enunciado da pergunta..."/>
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="comboTipoPergunta" promptText="Tipo de Pergunta" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <CheckBox fx:id="chkPerguntaObrigatoria" text="Obrigatória" selected="true"/>
+                        </HBox>
+                        <Button text="Adicionar Pergunta" onAction="#adicionarPergunta" maxWidth="Infinity"
+                                style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+                        <ListView fx:id="listaPerguntasView" VBox.vgrow="ALWAYS"/>
+                        <Button text="Remover Pergunta Selecionada" onAction="#removerPergunta"
+                                style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+                    </VBox>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+                        <Label text="Opções de Resposta da Pergunta">
+                            <font><Font name="System Bold" size="14.0"/></font>
+                        </Label>
+                        <HBox spacing="8.0">
+                            <TextField fx:id="campoCodigoOpcao" promptText="Cód." prefWidth="65.0"/>
+                            <TextField fx:id="campoTextoOpcao" promptText="Texto da alternativa..." HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="chkOpcaoNeutra" text="Opção Neutra / Branco / Nulo"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Adicionar Opção" onAction="#adicionarOpcao" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+                        </HBox>
+                        <ListView fx:id="listaOpcoesView" VBox.vgrow="ALWAYS"/>
+                        <Button text="Remover Opção Selecionada" onAction="#removerOpcao"
+                                style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- regiões e candidatos (aba 3) -->
+            <Tab text="3. Regiões e Candidatos">
+                <HBox spacing="15.0">
+                    <padding><Insets top="15.0" bottom="15.0" left="15.0" right="15.0"/></padding>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+                        <Label text="Abrangência Regional (Módulo 1)">
+                            <font><Font name="System Bold" size="14.0"/></font>
+                        </Label>
+                        <HBox spacing="8.0">
+                            <ComboBox fx:id="comboRegioesDisponiveis" promptText="Selecione uma Região" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Vincular" onAction="#vincularRegiao" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+                        </HBox>
+                        <ListView fx:id="listaRegioesVinculadasView" VBox.vgrow="ALWAYS"/>
+                        <Button text="Remover Região" onAction="#removerRegiao" style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+                    </VBox>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+                        <Label text="Candidatos Vinculados (Compatíveis com Cargo)">
+                            <font><Font name="System Bold" size="14.0"/></font>
+                        </Label>
+                        <HBox spacing="8.0">
+                            <ComboBox fx:id="comboCandidatosDisponiveis" promptText="Selecione um Candidato" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Vincular" onAction="#vincularCandidato" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+                        </HBox>
+                        <ListView fx:id="listaCandidatosVinculadosView" VBox.vgrow="ALWAYS"/>
+                        <Button text="Remover Candidato" onAction="#removerCandidato" style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!--acompanhamento amostral (aba4) -->
+            <Tab text="4. Acompanhamento Amostral">
+                <VBox spacing="15.0" alignment="TOP_LEFT">
+                    <padding><Insets top="20.0" bottom="20.0" left="25.0" right="25.0"/></padding>
+
+                    <Label text="Monitoramento de Metas e Progresso de Coleta">
+                        <font><Font name="System Bold" size="16.0"/></font>
+                    </Label>
+
+                    <VBox spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 20; -fx-background-radius: 6;">
+                        <Label fx:id="labelResumoAmostra" text="Selecione uma pesquisa na primeira aba para visualizar os indicadores.">
+                            <font><Font size="14.0"/></font>
+                        </Label>
+                        <ProgressBar fx:id="barraProgressoAmostra" progress="0.0" prefWidth="600.0" prefHeight="24.0"/>
+                        <Label fx:id="labelAlertaAmostra" text="" wrapText="true">
+                            <font><Font name="System Bold" size="13.0"/></font>
+                        </Label>
+                    </VBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT" style="-fx-background-color: #e9ecef; -fx-padding: 15; -fx-background-radius: 6;">
+                        <Label text="Registrar Entrevistas Realizadas (Simulação de Coleta):">
+                            <font><Font name="System Bold" size="12.0"/></font>
+                        </Label>
+                        <TextField fx:id="campoQtdColetada" promptText="Qtd. (Ex: 250)" prefWidth="120.0"/>
+                        <Button text="Registrar Coleta" onAction="#registrarColeta" style="-fx-background-color: #0052cc; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
