@@ -25,6 +25,7 @@ public class RelatorioAdministrativoService {
         int pesquisadores = 0;
         int analistas = 0;
 
+
         for (Usuario usuario :usuariosCadastrados){
             if ( usuario.isAtivo()){
                 ativos++;

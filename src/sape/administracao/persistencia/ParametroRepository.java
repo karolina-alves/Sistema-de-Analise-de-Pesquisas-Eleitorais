@@ -20,7 +20,6 @@ public class ParametroRepository {
     public List<ParametroGlobal> carregarParametros() {
         File file = new File(ARQ);
 
-        //Se for a primeira vez rodando retorna uma lista vazia para não quebrar
         if ( !file.exists()){
             return new ArrayList<>();
         }
