@@ -150,14 +150,16 @@ public class UsuariosController {
                 Usuario novosDados = new Usuario(nome, email, senha.isEmpty() ? null : senha, perfisSelecionados);
                 novosDados.setAtivo(chkAtivo.isSelected());
                 adminService.editarUsuario(this.emailEmEdicao, novosDados);
+                limparFormulario();
                 mensagemSucesso("Usuário atualizado com sucesso!");
             } else {
                 Usuario novoUsuario = new Usuario(nome, email, senha, perfisSelecionados);
                 novoUsuario.setAtivo(chkAtivo.isSelected());
                 adminService.cadastrarUsuario(novoUsuario);
+                limparFormulario();
                 mensagemSucesso("Usuário cadastrado com sucesso!");
             }
-            limparFormulario();
+
             limparPesquisa();
         } catch (UsuarioInvalidoException | PermissaoNegadaException e) {
             mensagemErro(e.getMessage());
@@ -171,8 +173,8 @@ public class UsuariosController {
         if (usuarioSelecionado != null) {
             try {
                 adminService.excluirUsuario(usuarioSelecionado.getEmail());
-                mensagemSucesso("Usuário excluído com sucesso!");
                 limparFormulario();
+                mensagemSucesso("Usuário excluído com sucesso!");
                 limparPesquisa();
             } catch (UsuarioInvalidoException | PermissaoNegadaException e) {
                 mensagemErro(e.getMessage());

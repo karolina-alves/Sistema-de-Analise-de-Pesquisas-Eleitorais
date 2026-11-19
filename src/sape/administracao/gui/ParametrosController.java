@@ -80,6 +80,7 @@ public class ParametrosController {
         labelMensagem.setText("");
 
         if (tipo == null){
+            limparFormulario();
             mensagemErro("Selecione o tipo de parâmetro.");
             return;
         }
@@ -88,8 +89,8 @@ public class ParametrosController {
             ParametroGlobal selecionado = tabelaParametros.getSelectionModel().getSelectedItem();
 
             if (selecionado != null){
-                // É uma edição
                 parametroService.editarParametro(selecionado, valor);
+                limparFormulario();
                 mensagemSucesso("Parâmetro atualizado com sucesso!");
             } else{
                 ParametroGlobal novoParametro = null;
@@ -114,10 +115,11 @@ public class ParametrosController {
 
                 if (novoParametro != null){
                     parametroService.cadastrarParametro(novoParametro);
+                    limparFormulario();
                     mensagemSucesso("Parâmetro cadastrado com sucesso!");
                 }
             }
-            limparFormulario();
+
             atualizarTabela();
         } catch (ParametroInvalidoException | PermissaoNegadaException e) {
             mensagemErro(e.getMessage());
