@@ -151,13 +151,13 @@ public class PesquisaService {
             throw new RegraNegocioPesquisaException("Selecione um candidato válido.");
         }
 
-        // RN03: Compatibilidade de cargo entre CargoEnum (Pesquisa) e Cargo (Candidato)
+        // RN03: compatibilidade de cargo entre CargoEnum (Pesquisa) e Cargo (Candidato)
         if (!cargosCompativeis(pesquisa.getCargo(), candidato.getCargo())) {
             throw new RegraNegocioPesquisaException("RN03 Violada: O candidato disputa " + candidato.getCargo() +
                     ", mas a pesquisa é para " + pesquisa.getCargo() + ".");
         }
 
-        // RN05: Unicidade do candidato
+        // RN05: unicidade do candidato
         boolean duplicado = pesquisa.getListaCandidatos().stream()
                 .anyMatch(c -> c.getNumero() == candidato.getNumero() && c.getCargo() == candidato.getCargo());
         if (duplicado) {
