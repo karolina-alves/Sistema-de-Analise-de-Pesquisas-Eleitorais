@@ -74,12 +74,12 @@ public class MenuController {
 
     @FXML
     public void abrirModuloPesquisas(ActionEvent event) {
-        mostrarAvisoIntegracao("Módulo de Pesquisas");
+        GerenciadorTelas.trocarTela(event,"/sape/pesquisas/gui/Pesquisas.fxml", "Pesquisas");
     }
 
     @FXML
     public void abrirModuloColeta(ActionEvent event) {
-        GerenciadorTelas.trocarTela(event, "/sape/coleta/gui/Coleta.fxml", "Módulo de Coleta e Amostra");
+        GerenciadorTelas.trocarTela(event, "/sape/coleta/gui/Coleta.fxml", "Coleta e Amostra");
     }
 
     @FXML
